@@ -1,12 +1,12 @@
-Usecase - Integrating Monacoin to Coinomi
+Usecase - Setup a Monacoin Electrum Server
 
 A simple usecase of a Bitcoin compatible coin integration. Not all coins are created equal, so it is possible that extra work must be done to successfully integrate a new cryptocurrency.
 
 1) Start the Monacoin daemon and in the monacoin.conf file add the option "txindex=1"
 
-rpcuser=monacoinrpc
-rpcpassword=MFfySYp9o9qQi0mYbQmxOdE1pEHVS1DQuhhHssOzkO3
-rpcport=8022
+`rpcuser=monacoinrpc`
+`rpcpassword=MFfySYp9o9qQi0mYbQmxOdE1pEHVS1DQuhhHssOzkO3`
+`rpcport=8022`
 
 txindex=1
 We start the daemon with the -datadir parameter:
@@ -14,25 +14,25 @@ We start the daemon with the -datadir parameter:
 monacoind -datadir=/coinomi/coind/monacoin &
 2) Use preferably this electrum server with a configuration file similar to the following. You need to find the values pubkey_address and script_address from the Monacoin source code and for the genesis_hash you can execute the rpc command: getblockhash 0.
 
-[server]
-host = 0.0.0.0
-electrum_rpc_port = 2022
-#report_host =
-stratum_tcp_port = 5022
-stratum_http_port = 4022
-stratum_tcp_ssl_port =
-stratum_http_ssl_port =
-#report_stratum_tcp_port = 50001
-#report_stratum_http_port = 80
-#report_stratum_tcp_ssl_port = 50002
-#report_stratum_http_ssl_port = 443
-password = secret
-banner = Welcome to Electrum!
-#irc = no
-#irc_nick = <yournickname>
-#ssl_certfile = /path/to/electrum-server.crt
-#ssl_keyfile = /path/to/electrum-server.key
-logfile = /coinomi/logs/elect-monacoin.log
+`[server]`
+`host = 0.0.0.0`
+`electrum_rpc_port = 2022`
+`#report_host =`
+`stratum_tcp_port = 5022`
+`stratum_http_port = 4022`
+`stratum_tcp_ssl_port =`
+`stratum_http_ssl_port =`
+`#report_stratum_tcp_port = 50001`
+`#report_stratum_http_port = 80`
+`#report_stratum_tcp_ssl_port = 50002`
+`#report_stratum_http_ssl_port = 443`
+`password = secret`
+`banner = Welcome to Electrum!`
+`#irc = no`
+`#irc_nick = <yournickname>`
+`#ssl_certfile = /path/to/electrum-server.crt`
+`#ssl_keyfile = /path/to/electrum-server.key`
+`logfile = /coinomi/logs/elect-monacoin.log`
 
 # default backend is leveldb (pruning server)
 backend = leveldb
