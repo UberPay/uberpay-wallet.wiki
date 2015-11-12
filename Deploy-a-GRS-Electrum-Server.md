@@ -1,4 +1,4 @@
-How to run your own Electrum-GRS server
+### How to run your own Electrum-GRS server
 ===================================
 
 Abstract
