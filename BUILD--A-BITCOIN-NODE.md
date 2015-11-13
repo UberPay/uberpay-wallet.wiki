@@ -165,6 +165,12 @@ Launch `bitcoind`
 
 `pi@raspnode~/bin/bitcoin$ bitcoind -daemon`
 
+## CONFIRM YOUR NODE IS REACHABLE BY THE NETWORK
+
+To confirm that you are seeding the bitcoin network you can check and see if you have more than 8 connections to bitcoin core by running:
+
+`pi@raspnode~$ bitcoin-cli getinfo`
+
 ***
 
 ### USING AN EXTERNAL USB (OR OTHER)
@@ -228,3 +234,13 @@ _THIS IS JUST AN EXAMPLE, DO NOT USE THIS PASSWORD!_
 Launch `bitcoind`, telling it to use our mounted USB drive for the blockchain data directory.
 
 `pi@raspnode~/bin/bitcoin$ bitcoind -datadir=/home/pi/bitcoinData -daemon`
+
+## CONFIRM YOUR NODE IS REACHABLE BY THE NETWORK
+
+To confirm that you are seeding the bitcoin network you can check and see if you have more than 8 connections to bitcoin core by running:
+
+In the terminal
+
+![](http://raspnode.com/img/terminalqt.png)
+
+`pi@raspnode~$ bitcoin-cli -datadir=/home/pi/bitcoinData getinfo`
