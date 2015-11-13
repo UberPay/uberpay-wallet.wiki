@@ -161,6 +161,12 @@ Move into your `~/.bitcoin` directory. Create the file bitcoin.conf and edit it,
 
 _THIS IS JUST AN EXAMPLE, DO NOT USE THIS PASSWORD!_
 
+Launch `bitcoind`
+
+`pi@raspnode~/bin/bitcoin$ bitcoind -daemon`
+
+***
+
 ### USING AN EXTERNAL USB (OR OTHER)
 
 
@@ -197,7 +203,7 @@ It should have a few lines of information, at the end of the file add this, all 
 `/dev/sda1 /home/pi/bitcoinData	vfat uid=pi,gid=pi,umask=0022,sync,auto,nosuid,rw,nouser	0	0`
 
 
-If you changed your username to something else, replace “pi" with that username above in all areas it shows up. There are no spaces in that line, only a single tab between each chunk of data. There are other options that you could use if you wanted more or less restrictions on your drive, but this will work. You should only alter this setup if you know what you are doing. Basically this will automatically mount the USB drive on boot to our desired location, allow the pi (or substituted user) to read and write data to the drive, and a few other things beyond the scope of this tutorial.
+If you changed your username to something else, replace “`pi`" with that username above in all areas it shows up. There are no spaces in that line, only a single tab between each chunk of data. There are other options that you could use if you wanted more or less restrictions on your drive, but this will work. You should only alter this setup if you know what you are doing. Basically this will automatically mount the USB drive on boot to our desired location, allow the pi (or substituted user) to read and write data to the drive, and a few other things beyond the scope of this tutorial.
 
 Save the file and exit. Reboot your Raspberry Pi:
 
@@ -219,4 +225,6 @@ Move into your mounted USB directory. Create the file bitcoin.conf and edit it, 
 
 _THIS IS JUST AN EXAMPLE, DO NOT USE THIS PASSWORD!_
 
+Launch `bitcoind`, telling it to use our mounted USB drive for the blockchain data directory.
 
+`pi@raspnode~/bin/bitcoin$ bitcoind -datadir=/home/pi/bitcoinData -daemon`
