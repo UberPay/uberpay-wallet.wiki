@@ -48,3 +48,72 @@ Go through the selection process to select your timezone, then select **"OK"**
 Quit configuration tool and reboot:
 
 `sudo reboot`
+
+## CONFIGURE MicroSD 64GB or 128GB
+
+ENLARGE SWAP FILE
+
+A swap file allows the microCD card to be used as extra memory if needed. It is slower and heavy use will shorten the life of a microSD card. Raspbian defaults to a 100Mb swap file which is not actually needed to build and run Bitcoin core under normal operating conditions. However if you are expecting to download the whole blockchain on the raspnode or the blockchain gets significantly behind, the downloading of extra blocks to catch up can exceed the built in memory and cause Bitcoin core to crash. Enlarging the swap file by a little bit protects against this possibility.
+
+Edit /etc/dphys-swap:
+
+`pi@raspnode~$ sudo nano /etc/dphys-swapfile`
+
+And change the default size of 100
+
+`CONF_SWAPSIZE=100`
+
+To 1000
+
+`CONF_SWAPSIZE=1000`
+
+Save and exit. Then run:
+
+`pi@raspnode~$ sudo dphys-swapfile setup`
+
+`pi@raspnode~$ sudo dphys-swapfile swapon`
+
+### DOWNLOADING BITCOIN CORE DEPENDENCIES
+
+In order to install Bitcoin Core we need to install a few tools and software packages. First let's make sure everything is up to date and update it if it isn't:
+
+`pi@raspnode~$ sudo apt-get update`
+
+`pi@raspnode~$ sudo apt-get upgrade -y`
+
+This one liner will download and install the packages we will need for Bitcoin Core 0.11.1:
+That should take just a couple minutes. 
+
+`pi@raspnode~$ sudo apt-get install autoconf libtool libssl-dev libboost-all-dev libminiupnpc-dev -y`
+
+> _If you plan on using bitcoin-qt (the GUI and wallet) then you'll have to install additional dependencies:_
+
+> `pi@raspnode~$ sudo apt-get install qt4-dev-tools libprotobuf-dev protobuf-compiler libqrencode-dev -y`
+
+Make a directory to download required files:
+
+`pi@raspnode~$ mkdir ~/bin`
+
+`pi@raspnode~$ cd ~/bin`
+
+Bitcoin Core 0.11.1 uses version 4.8 of the Berkeley database so we'll need to download, build, and install it.
+
+Download the Berkeley database source code, unzip it, then build the BerkeleyDB.
+
+`pi@raspnode~/bin$ wget http://download.oracle.com/berkeley-db/db-4.8.30.NC.tar.gz`
+
+`pi@raspnode~/bin$ tar -xzvf db-4.8.30.NC.tar.gz`
+
+`pi@raspnode~/bin$ cd db-4.8.30.NC/build_unix/`
+
+`pi@raspnode~/bin/db-4.8.30.NC/build_unix$ ../dist/configure --enable-cxx`
+
+`pi@raspnode~/bin/db-4.8.30.NC/build_unix$ make -j4`
+
+The "make -j4" command should take around 5 minutes to complete. If you get errors, then remove the "-j4" and just execute "make". This will take around 20 minutes.
+
+`pi@raspnode~/bin/db-4.8.30.NC/build_unix$ sudo make install`
+
+INSTALLING BITCOIN
+Download the Bitcoin Core 0.11.x (0.11.1 as of Nov 1, 2015) source code from github and build it.
+
