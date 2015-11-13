@@ -118,3 +118,27 @@ The "make -j4" command should take around 5 minutes to complete. If you get erro
 
 Download the Bitcoin Core 0.11.x (0.11.1 as of Nov 1, 2015) source code from github and build it.
 
+ `pi@raspnode~/bin/db-4.8.30.NC/build_unix$ cd ~/bin`
+
+ `pi@raspnode~/bin$ git clone -b 0.11 https://github.com/bitcoin/bitcoin.git`
+
+ `pi@raspnode~/bin$ cd bitcoin/`
+
+ `pi@raspnode~/bin/bitcoin$ ./autogen.sh`
+
+Using bitcoin-Qt (the GUI and wallet) command:
+
+`pi@raspnode~/bin/bitcoin$ ./configure CPPFLAGS="-I/usr/local/BerkeleyDB.4.8/include -O2" LDFLAGS="-L/usr/local/BerkeleyDB.4.8/lib" --enable-upnp-default --with-gui`
+
+**NOTE:**
+- The '`-O2`' arguments above are a capital letter **O**, not the number zero. Make sure there is a space after /include and `-O2`.
+- If you don't want to use UPnP, which automatically tries to open a port on your router for incoming Bitcoin connections on 8333, then remove '`--enable-upnp-default`'.
+
+Once that completes, then run:
+
+`pi@raspnode~/bin/bitcoin$ make -j2`
+
+- The "`make -j2`" command should take around 45 minutes to complete if running without including the GUI, and around 90 minutes if being run with the GUI. Don't use "`-j4`" for this build. 
+- If you get errors using "`-j2`", then just run "make" and it will take around 90 minutes if building without the GUI and 3 hours if building with the GUI.
+
+`pi@raspnode~/bin/bitcoin$ sudo make install`
