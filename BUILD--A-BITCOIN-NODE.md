@@ -171,6 +171,10 @@ To confirm that you are seeding the bitcoin network you can check and see if you
 
 `pi@raspnode~$ bitcoin-cli getinfo`
 
+In the Terminal
+
+![](https://s-media-cache-ak0.pinimg.com/originals/aa/be/eb/aabeeba4156173e8842ba63fc3d700d4.png)
+
 ***
 
 ### USING AN EXTERNAL USB (OR OTHER)
@@ -217,7 +221,7 @@ Save the file and exit. Reboot your Raspberry Pi:
 
 ***
 
-Move into your mounted USB directory. Create the file bitcoin.conf and edit it, adding an rpc user and password. If you try running bitcoind before doing this, it will suggest a user and password, it is recommended you use those.
+Move into your mounted USB directory. Create the file bitcoin.conf and edit it, adding an rpc user and password. If you try running `bitcoind` before doing this, it will suggest a user and password, it is recommended you use those.
 
 `pi@raspnode~/bin/bitcoin$ cd ~/bitcoinData`
 
