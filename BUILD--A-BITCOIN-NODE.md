@@ -51,7 +51,7 @@ Quit configuration tool and reboot:
 
 ## CONFIGURE MicroSD 64GB or 128GB
 
-ENLARGE SWAP FILE
+**ENLARGE SWAP FILE**
 
 A swap file allows the microCD card to be used as extra memory if needed. It is slower and heavy use will shorten the life of a microSD card. Raspbian defaults to a 100Mb swap file which is not actually needed to build and run Bitcoin core under normal operating conditions. However if you are expecting to download the whole blockchain on the raspnode or the blockchain gets significantly behind, the downloading of extra blocks to catch up can exceed the built in memory and cause Bitcoin core to crash. Enlarging the swap file by a little bit protects against this possibility.
 
@@ -239,7 +239,7 @@ Launch `bitcoind`, telling it to use our mounted USB drive for the blockchain da
 
 `pi@raspnode~/bin/bitcoin$ bitcoind -datadir=/home/pi/bitcoinData -daemon`
 
-## CONFIRM YOUR NODE IS REACHABLE BY THE NETWORK
+### CONFIRM YOUR NODE IS REACHABLE BY THE NETWORK
 
 To confirm that you are seeding the bitcoin network you can check and see if you have more than 8 connections to bitcoin core by running:
 
