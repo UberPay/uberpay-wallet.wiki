@@ -142,3 +142,81 @@ Once that completes, then run:
 - If you get errors using "`-j2`", then just run "make" and it will take around 90 minutes if building without the GUI and 3 hours if building with the GUI.
 
 `pi@raspnode~/bin/bitcoin$ sudo make install`
+
+## CONFIGURE AND RUN BITCOIN CORE
+
+### USING A 64GB/128GB MicroSD
+
+Move into your `~/.bitcoin` directory. Create the file bitcoin.conf and edit it, adding an rpc user and password. If you try running bitcoind before doing this, it will suggest a user and password, it is recommended you use those.
+
+`pi@raspnode~/bin/bitcoin$ cd ~/bitcoin`
+
+`pi@raspnode~/bitcoinData$ nano bitcoin.conf`
+
+`bitcoin.conf` should look something like this:
+
+`rpcuser=bitcoinrpc`
+
+`rpcpassword=21Hy2d5kycuoLzWxdJjQoVN1jtL7Q5kzqhHz3ZfuYNCU`
+
+_THIS IS JUST AN EXAMPLE, DO NOT USE THIS PASSWORD!_
+
+### USING AN EXTERNAL USB (OR OTHER)
+
+
+CONFIGURE USB AND SET AUTOMOUNT
+
+Make sure your USB stick or external drive is empty and using a file format that works natively with Linux (e.g. not NTFS). FAT or FAT32 is a good option. You can do this by plugging your USB stick into your Windows PC and checking it's properties. If it isn't empty, format it as FAT or FAT32. 
+
+NOTE: Windows may not give the option to format a drive that is very large as FAT32, in which case you will need to use some third party software, or format it in Linux. Also, note that Raspbian will most likely see FAT32 as VFAT which is what we'll see below.
+
+Create a directory that will act as a mount point for the USB stick, we'll call it `bitcoinData` and put it in the home directory (full path will be `/home/pi/bitcoinData/`:
+
+`pi@raspnode~$ mkdir ~/bitcoinData`
+
+Plug your USB stick or external drive into your Raspberry Pi and wait a few seconds. In order to see where it is located, issue the command:
+
+`pi@raspnode~$ sudo blkid`
+
+You can issue the `blkid` command without `sudo`, but if you run it without root privileges you won't get any information back. What you should see is a few lines that look something like this:
+
+`/dev/mmcblk0p1: LABEL="root" UUID="1460456c-eadd-49a9-e2ab-a0fe18df0d3a" TYPE="ext4"`
+
+Which are specific to your OS. What you are looking for is a line like:
+
+`/dev/sda1: LABEL="<your usb label>" UUID="<some id>" TYPE="vfat"`
+
+This is where knowing your label can help. The type should be “vfat" and you are looking to see what the `/dev/sdxx` is (it could be sda1, sdb1, or something similar, but most probably sda1). Write that down. You don't actually need the label or uuid written down, just the location.
+
+In order to tell your Raspberry Pi to mount your USB stick automatically so that anything we put in the bitcoinData directory will be going onto the USB and vice versa we need to edit the `/etc/fstab` file.
+
+`pi@raspnode~$ sudo nano /etc/fstab`
+
+It should have a few lines of information, at the end of the file add this, all as one line, starting with the location of your USB drive that you wrote down. If it is /dev/sda1, then what you add would be this:
+
+`/dev/sda1 /home/pi/bitcoinData	vfat uid=pi,gid=pi,umask=0022,sync,auto,nosuid,rw,nouser	0	0`
+
+
+If you changed your username to something else, replace “pi" with that username above in all areas it shows up. There are no spaces in that line, only a single tab between each chunk of data. There are other options that you could use if you wanted more or less restrictions on your drive, but this will work. You should only alter this setup if you know what you are doing. Basically this will automatically mount the USB drive on boot to our desired location, allow the pi (or substituted user) to read and write data to the drive, and a few other things beyond the scope of this tutorial.
+
+Save the file and exit. Reboot your Raspberry Pi:
+
+`pi@raspnode ~ $ sudo shutdown -r now`
+
+***
+
+Move into your mounted USB directory. Create the file bitcoin.conf and edit it, adding an rpc user and password. If you try running bitcoind before doing this, it will suggest a user and password, it is recommended you use those.
+
+`pi@raspnode~/bin/bitcoin$ cd ~/bitcoinData`
+
+`pi@raspnode~/bitcoinData$ nano bitcoin.conf`
+
+`bitcoin.conf` should look something like this:
+
+`rpcuser=bitcoinrpc`
+
+`rpcpassword=21Hy2d5kycuoLzWxdJjQoVN1jtL7Q5kzqhHz3ZfuYNCU`
+
+_THIS IS JUST AN EXAMPLE, DO NOT USE THIS PASSWORD!_
+
+
