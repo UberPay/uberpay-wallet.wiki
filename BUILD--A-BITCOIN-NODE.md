@@ -1,6 +1,6 @@
 ### BUILD  A BITCOIN NODE
 
-INITIAL STEPS
+## INITIAL STEPS
 
 Before you connect your Raspberry Pi to Internet, boot it, login with the default user name pi and password raspberry and run the configuration tool [[Tutorial](http://www.raspberrypi.org/help/quick-start-guide/)]:
 
@@ -73,7 +73,7 @@ Save and exit. Then run:
 
 `pi@raspnode~$ sudo dphys-swapfile swapon`
 
-### DOWNLOADING BITCOIN CORE DEPENDENCIES
+## DOWNLOADING BITCOIN CORE DEPENDENCIES
 
 In order to install Bitcoin Core we need to install a few tools and software packages. First let's make sure everything is up to date and update it if it isn't:
 
@@ -114,6 +114,7 @@ The "make -j4" command should take around 5 minutes to complete. If you get erro
 
 `pi@raspnode~/bin/db-4.8.30.NC/build_unix$ sudo make install`
 
-INSTALLING BITCOIN
+## INSTALLING BITCOIN
+
 Download the Bitcoin Core 0.11.x (0.11.1 as of Nov 1, 2015) source code from github and build it.
 
